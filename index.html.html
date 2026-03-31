@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="QuickWinPy — automatización y sitios web para negocios en Paraguay. Más visibilidad, más clientes." />
+  <title>quickwinpy — automatización & sitios web</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── reset & base ─────────────────────────────────────────── */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f4f0;
+      --gray-light: #e8e6e1;
+      --gray-mid: #a8a49e;
+      --accent: #0a0a0a;
+      --font-display: 'DM Serif Display', Georgia, serif;
+      --font-mono: 'DM Mono', 'Courier New', monospace;
+      --max-w: 1100px;
+      --gutter: clamp(1.5rem, 5vw, 4rem);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--white);
+      color: var(--black);
+      font-family: var(--font-mono);
+      font-weight: 300;
+      font-size: clamp(0.875rem, 1.5vw, 1rem);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ─── layout helpers ────────────────────────────────────────── */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* ─── nav ───────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding-block: 1.25rem;
+      background-color: var(--white);
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo img {
+      height: 32px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links a {
+      color: var(--gray-mid);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--black);
+    }
+
+    /* ─── hero ──────────────────────────────────────────────────── */
+    #hero {
+      padding-top: calc(80px + clamp(4rem, 10vw, 8rem));
+      padding-bottom: clamp(4rem, 10vw, 8rem);
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: var(--gray-mid);
+      margin-bottom: 1.5rem;
+      text-transform: none;
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      max-width: 14ch;
+      margin-bottom: 2rem;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gray-mid);
+    }
+
+    .hero-sub {
+      font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+      color: var(--gray-mid);
+      max-width: 52ch;
+      margin-bottom: 3rem;
+      line-height: 1.75;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background-color: var(--black);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 0.9rem 2rem;
+      border: 1px solid var(--black);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .hero-cta:hover {
+      background-color: transparent;
+      color: var(--black);
+    }
+
+    /* ─── section shared ────────────────────────────────────────── */
+    section {
+      padding-block: clamp(4rem, 9vw, 7rem);
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--gray-mid);
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-label::after {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 40px;
+      background-color: var(--gray-light);
+    }
+
+    /* ─── what we do ────────────────────────────────────────────── */
+    #servicios {
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .servicios-intro {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+      font-weight: 400;
+      line-height: 1.25;
+      max-width: 22ch;
+      margin-bottom: clamp(3rem, 6vw, 5rem);
+    }
+
+    .servicios-intro em {
+      font-style: italic;
+      color: var(--gray-mid);
+    }
+
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--gray-light);
+    }
+
+    .servicio-card {
+      padding: 2.5rem 2rem 2.5rem 0;
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    .servicio-card:not(:last-child) {
+      border-right: 1px solid var(--gray-light);
+      padding-right: 2rem;
+    }
+
+    @media (max-width: 640px) {
+      .servicio-card:not(:last-child) {
+        border-right: none;
+      }
+    }
+
+    .servicio-number {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--gray-mid);
+      margin-bottom: 1.25rem;
+    }
+
+    .servicio-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .servicio-desc {
+      font-size: 0.875rem;
+      color: var(--gray-mid);
+      line-height: 1.7;
+    }
+
+    /* ─── who we are ────────────────────────────────────────────── */
+    #nosotros {
+      border-bottom: 1px solid var(--gray-light);
+      background-color: var(--black);
+      color: var(--white);
+    }
+
+    #nosotros .section-label {
+      color: #555;
+    }
+
+    #nosotros .section-label::after {
+      background-color: #333;
+    }
+
+    .nosotros-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: start;
+    }
+
+    @media (max-width: 700px) {
+      .nosotros-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .nosotros-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .nosotros-headline em {
+      font-style: italic;
+      color: #555;
+    }
+
+    .nosotros-body {
+      color: #aaa;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .nosotros-body strong {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .nosotros-logo {
+      margin-top: 3rem;
+      opacity: 0.15;
+      width: 48px;
+    }
+
+    /* ─── contact ───────────────────────────────────────────────── */
+    #contacto {
+      text-align: center;
+    }
+
+    .contacto-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .contacto-headline em {
+      font-style: italic;
+      color: var(--gray-mid);
+    }
+
+    .contacto-sub {
+      color: var(--gray-mid);
+      font-size: 0.9rem;
+      max-width: 46ch;
+      margin-inline: auto;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+
+    .contacto-btn {
+      display: inline-block;
+      background-color: var(--black);
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 1rem 2.5rem;
+      border: 1px solid var(--black);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .contacto-btn:hover {
+      background-color: transparent;
+      color: var(--black);
+    }
+
+    /* ─── footer ────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--gray-light);
+      padding-block: 2rem;
+    }
+
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--gray-mid);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-logo img {
+      height: 20px;
+      opacity: 0.4;
+    }
+
+    /* ─── utility ───────────────────────────────────────────────── */
+    @media (max-width: 480px) {
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── nav ──────────────────────────────────────────────────── -->
+  <nav>
+    <div class="container">
+      <a class="nav-logo" href="#hero" aria-label="quickwinpy inicio">
+        <img src="./assets/logo_full.png" alt="quickwinpy" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#servicios">servicios</a></li>
+        <li><a href="#nosotros">nosotros</a></li>
+        <li><a href="#contacto">contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── hero ─────────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="container">
+      <p class="hero-eyebrow">automatización &amp; sitios web · paraguay</p>
+      <h1 class="hero-headline">
+        más clientes,<br /><em>menos trabajo manual.</em>
+      </h1>
+      <p class="hero-sub">
+        construimos tu presencia digital y automatizamos el proceso de captar
+        y calificar clientes — para que vos te enfoques en atenderlos.
+      </p>
+      <a class="hero-cta" href="#contacto">hablemos</a>
+    </div>
+  </section>
+
+  <!-- ── servicios ─────────────────────────────────────────────── -->
+  <section id="servicios">
+    <div class="container">
+      <p class="section-label">lo que hacemos</p>
+      <p class="servicios-intro">
+        visibilidad online y un pipeline de clientes
+        <em>que funciona solo.</em>
+      </p>
+      <div class="servicios-grid">
+
+        <div class="servicio-card">
+          <p class="servicio-number">01</p>
+          <h2 class="servicio-title">sitio web profesional</h2>
+          <p class="servicio-desc">
+            diseño limpio, rápido y adaptado a celular. tu negocio visible las
+            24 horas, sin depender de redes sociales.
+          </p>
+        </div>
+
+        <div class="servicio-card">
+          <p class="servicio-number">02</p>
+          <h2 class="servicio-title">captura de leads</h2>
+          <p class="servicio-desc">
+            formularios y flujos conectados a WhatsApp, email o donde lo
+            necesites. cada consulta llega directamente a vos.
+          </p>
+        </div>
+
+        <div class="servicio-card">
+          <p class="servicio-number">03</p>
+          <h2 class="servicio-title">calificación automática</h2>
+          <p class="servicio-desc">
+            filtramos consultas irrelevantes con inteligencia artificial. solo
+            recibís notificaciones de clientes que vale la pena atender.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── nosotros ───────────────────────────────────────────────── -->
+  <section id="nosotros">
+    <div class="container">
+      <p class="section-label">nosotros</p>
+      <div class="nosotros-layout">
+
+        <div>
+          <h2 class="nosotros-headline">
+            no somos una agencia.<br /><em>somos más baratos y más rápidos.</em>
+          </h2>
+          <img class="nosotros-logo" src="./assets/square_logo.png" alt="" aria-hidden="true" />
+        </div>
+
+        <div class="nosotros-body">
+          <p>
+            <strong>quickwinpy</strong> nació para negocios que necesitan
+            resultados reales — no paquetes caros con promesas vagas.
+          </p>
+          <p>
+            combinamos diseño web con automatización inteligente para que cada
+            peso invertido genere retorno medible. sin contratos largos,
+            sin burocracia.
+          </p>
+          <p>
+            trabajamos con dentistas, fisioterapeutas, restaurantes y cualquier
+            negocio que quiera crecer sin contratar más personal para contestar
+            mensajes a las 11 de la noche.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── contacto ──────────────────────────────────────────────── -->
+  <section id="contacto">
+    <div class="container">
+      <p class="section-label" style="justify-content: center;">hablemos</p>
+      <h2 class="contacto-headline">
+        tu negocio merece<br /><em>estar en internet.</em>
+      </h2>
+      <p class="contacto-sub">
+        contanos qué hacés y te mostramos cómo podemos ayudarte en menos de
+        48 horas. sin compromiso.
+      </p>
+      <!-- swap href for WhatsApp link or mailto when ready -->
+      <a class="contacto-btn" href="mailto:hola@quickwinpy.com">escribinos</a>
+    </div>
+  </section>
+
+  <!-- ── footer ────────────────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <p class="footer-copy">© 2025 quickwinpy · asunción, paraguay</p>
+      <div class="footer-logo">
+        <img src="./assets/square_logo.png" alt="quickwinpy" />
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
